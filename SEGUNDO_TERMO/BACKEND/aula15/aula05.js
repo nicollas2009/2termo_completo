@@ -11,5 +11,3 @@ try {
 } catch (erro) {
     console.log("JSON invalido: falta virgula entre id e nome ")
 }
-
-
