@@ -7,3 +7,5 @@ console.log(nome);
 console.log(quantidade + entrada);
 console.log(quantidade +Number(entrada));
 console.log(`Nome:${nome} | quantidade: ${quantidade} | total:  R$ ${total}`);
+
+

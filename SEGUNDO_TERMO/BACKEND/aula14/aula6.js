@@ -1,43 +1,40 @@
-const input = require("prompt-sync")({ sigint: true });
-
+const input = require ("prompt-sync")({sigint: true});
 const produtos = [
-  { id: 10, nome: "Agua", quantidade: 10 },
-  { id: 20, nome: "Suco", quantidade: 5 }
-];
-
+    {id: 10, nome: "agua", quantidade: 10},
+    {id: 20, nome: "suco", quantidade: 5}
+]
 function buscarIndice(produtos, id) {
-  for (let i = 0; i < produtos.length; i++) {
-    if (produtos[i].id === id) {
-      return i;
+    for (let i=0; i<produtos.length; i++) {
+        if (produtos[i].id === id){
+            return i;
+        }
     }
-  }
-  return -1;
+    return -1;
 }
-
 function cadastrarProduto(id, nome, quantidade) {
-  if (!Number.isInteger(id) || id <= 0) {
-    console.log("O ID deve ser um número inteiro positivo.");
-    return;
-  }
-  if (buscarIndice(produtos, id) !== -1) {
-    console.log("ID já cadastrado");
-    return;
-  }
-  const produto = {
-    id: id,
-    nome: nome,
-    quantidade: quantidade
-  };
-  produtos.push(produto);
-}
-
+    if (!Number.isInteger(id) || id<=0) {
+        console.log("O ID deve ser um numero inteiro positivo.");
+    }
+    if (buscarIndice(produtos, id) !== -1) {
+        console.log("ID ja cadastrado");
+        return;
+    }
+    const produto = {
+        id: id,
+        nome: nome,
+        quantidade: quantidade
+    };
+    produtos.push(produto);
+};
 function listarProdutos() {
-  for (let i = 0; i < produtos.length; i++) {
-    console.log("ID:", produtos[i].id, "-", produtos[i].nome, "Quantidade:", produtos[i].quantidade);
-  }
+    for (let i = 0; i<produtos.length; i++) {
+        console.log("ID:", produtos[i].id, "-", produtos[i].nome, "- quantidade:",
+            produtos[i].quantidade);
+        
+    }
 }
 const id = Number(input("ID do produto: "));
-const nome = input("Nome do produto: ");
-const quantidade = Number(input("Quantidade: "));
-cadastrarProduto (id, nome, quantidade);
+const nome = input("nome do produto: ")
+const quantidade =Number(input("quantidade: "));
+cadastrarProduto(id, nome, quantidade);
 listarProdutos();
