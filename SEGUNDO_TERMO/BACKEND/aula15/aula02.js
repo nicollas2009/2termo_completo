@@ -1,6 +1,5 @@
-function verificar(nome,quantidade) {
-    if (nome.trim() !== "" && Number.isInteger
-    (quantidade) && quantidade >= 0){  
+function verificar(nome, quantidade) {
+    if (nome.trim() !== "" && Number.isInteger(quantidade) && quantidade >= 0){ console.log("Pode cadastrar");  
     } else {
         console.log("Dados Inválidos");
     }

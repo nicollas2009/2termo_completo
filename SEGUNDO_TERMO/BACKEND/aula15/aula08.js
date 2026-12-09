@@ -35,7 +35,8 @@ function cadastrarProduto(id, nome, quantidade) {
         console.log("preencha o nome.");
         return;
     }
-    if (!Number.isInteger(quantida) || quantidade < 0) {
+    if (!Number.isInteger(quantidade) || quantidade < 0) {
+
         console.log("A quantidade deve ser um inteiro a partir de zero.");
         return;
     }
